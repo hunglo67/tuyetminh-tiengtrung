@@ -1,0 +1,6 @@
+index-v*.html
+google-sheet
+.git
+.DS_Store
+.env*
+.vercel

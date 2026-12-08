@@ -1,3 +1,5 @@
 index-v*.html
 google-sheet/
 .DS_Store
+.vercel
+.env*
