@@ -3,3 +3,4 @@ google-sheet/
 .DS_Store
 .vercel
 .env*
+.netlify
