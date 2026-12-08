@@ -194,6 +194,7 @@ html[lang="zh"] .title h2{font-family:"Noto Sans SC",sans-serif;font-weight:900}
 html[lang="zh"] .chat-card h2{font-family:"Noto Sans SC",sans-serif;font-weight:900}
 .chat-card .phone{display:inline-block;margin-top:18px;font-family:var(--round);font-weight:800;font-size:clamp(28px,4vw,40px);background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:18px;padding:4px 20px;backdrop-filter:blur(6px)}
 .chat-card .phone2{margin-top:10px;font-size:clamp(22px,3vw,30px)}
+.chat-card .phone2 small{display:block;font-family:var(--body);font-size:13px;font-weight:800;opacity:.9;line-height:1.2;margin-top:4px}
 .chat-card .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .chat-card .btn-white{border:0}
 .chat{background:rgba(255,255,255,.92);border-radius:28px;padding:20px;display:grid;gap:12px;box-shadow:0 30px 60px -20px rgba(29,21,36,.35);backdrop-filter:blur(10px)}
@@ -465,7 +466,7 @@ footer .zh{color:var(--p400)}
     <div class="chat-card rv">
       <div>
         <h2 data-i="ch">Sẵn sàng học tiếng Trung chưa nè?</h2>
-        <a class="phone" href="tel:0962126811">0962 126 811</a><br><a class="phone phone2" href="tel:0966073695">0966 073 695</a>
+        <a class="phone" href="tel:0962126811">0962 126 811</a><br><a class="phone phone2" href="https://zalo.me/0966073695" target="_blank" rel="noopener"><small data-i="ta">Trợ giảng · Zalo</small>0966 073 695</a>
         <div class="row">
           <a class="btn btn-white" href="https://zalo.me/0962126811" target="_blank" rel="noopener" data-i="zalo2">Nhắn Zalo</a>
           <a class="btn btn-white btn-fb" href="https://www.facebook.com/tuyetminh.lo.3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.6V14h2.7v8h3.2z"/></svg>Facebook</a>
@@ -477,7 +478,7 @@ footer .zh{color:var(--p400)}
         <div class="msg me" data-i="m1">Minh ơi, mình muốn học tiếng Trung mà chưa biết gì hết…</div>
         <div class="msg her" data-i="m2">Không sao đâu nè! Mình bắt đầu từ pinyin nha <span class="zh">加油~</span></div>
         <div class="msg me" data-i="m3">Thế học phí với lịch học sao ạ?</div>
-        <div class="msg her" data-i="m4">Bạn nhắn Zalo <b>0962 126 811</b> hoặc gọi <b>0966 073 695</b>, Minh tư vấn liền nha!</div>
+        <div class="msg her" data-i="m4">Bạn nhắn Zalo cho Minh <b>0962 126 811</b> hoặc trợ giảng <b>0966 073 695</b>, tư vấn liền nha!</div>
       </div>
     </div>
   </div>
@@ -522,7 +523,8 @@ const ZH = {
   m1:'明老师，我想学中文，可是一点基础都没有……',
   m2:'没关系！我们从拼音开始 <span class="zh">加油~</span>',
   m3:'学费和上课时间是怎么安排的呢？',
-  m4:'加我 Zalo <b>0962 126 811</b> 或拨打 <b>0966 073 695</b>，我马上为你解答！',
+  m4:'加我 Zalo <b>0962 126 811</b>，或联系助教 Zalo <b>0966 073 695</b>，马上为你解答！',
+  ta:'助教 · Zalo',
   sticky:'Zalo 预约试听 · 0962 126 811',
   rt:'预约试听', rh:'留下联系方式，我会尽快联系你！', rp:'只需填写姓名和电话，我会联系你，为你推荐合适的学习路线。',
   rw:'通常当天回复', lname:'姓名', lphone:'电话号码',
