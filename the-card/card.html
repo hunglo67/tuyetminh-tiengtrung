@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thẻ QR – Học tiếng Trung cùng Minh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=ZCOOL+KuaiLe&display=block" rel="stylesheet">
+<style>
+/* Mở card.html#in   → thẻ in 90×54 mm (xuất 1080×648)
+   Mở card.html#zalo → ảnh dọc gửi Zalo/Facebook (xuất 1080×1350) */
+:root{
+  --pink:#FF4F9A; --pink-2:#FF7DB4; --blush:#FFE8F1; --lilac:#EEE8FF; --lilac-ink:#6A4FD6;
+  --ink:#1D1524; --soft:#6E6377; --line:#F4DDE8;
+  --grad:linear-gradient(135deg,#FF4F9A 0%,#FF7DB4 55%,#FFA3B5 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"Nunito",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.card{display:none;position:relative;overflow:hidden;background:#FFFBFD}
+body.show-in .in, body.show-zalo .zalo{display:flex}
+.zh{font-family:"ZCOOL KuaiLe",sans-serif;font-weight:400}
+.name{font-family:"Baloo 2",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.ava{border-radius:50%;padding:3px;background:var(--grad);flex:none}
+.ava img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-weight:800;border-radius:99px;white-space:nowrap}
+.chip.p{background:var(--blush);color:#D42F78}
+.chip.l{background:var(--lilac);color:var(--lilac-ink)}
+.qrbox{background:#fff;border-radius:16px;box-shadow:0 10px 28px -12px rgba(140,20,80,.55)}
+.qrbox svg{display:block;width:100%;height:100%}
+.blob{position:absolute;border-radius:50%;filter:blur(2px)}
+.spark{position:absolute;color:#fff;opacity:.9;font-size:14px}
+
+/* ---------- Thẻ in 90×54 mm ---------- */
+.in{width:540px;height:324px}
+.in .left{flex:1;padding:24px 18px 20px 26px;display:flex;flex-direction:column;position:relative;z-index:1}
+.in .top{display:flex;align-items:center;gap:12px}
+.in .ava{width:64px;height:64px}
+.in .hi{font-size:11px;font-weight:800;color:var(--pink);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:2px 9px;display:inline-block;margin-bottom:4px}
+.in .name{font-size:25px}
+.in .role{font-size:10.5px;color:var(--soft);font-weight:700;margin-top:3px;line-height:1.3}
+.in .tag{margin-top:16px;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:19px;line-height:1.15}
+.in .tag b{color:var(--pink)}
+.in .tag .zh{display:block;font-size:14px;color:var(--lilac-ink);margin-top:3px}
+.in .chips{margin-top:12px}
+.in .chip{font-size:10px;padding:3px 9px}
+.in .contact{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.in .zalo-dot{background:#0068FF;color:#fff;font-size:9.5px;font-weight:800;border-radius:6px;padding:2px 6px}
+.in .right{width:200px;background:var(--grad);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;color:#fff}
+.in .right::before{content:"";position:absolute;left:-26px;top:-20px;bottom:-20px;width:52px;background:#FFFBFD;border-radius:50%}
+.in .qrbox{width:138px;height:138px;padding:11px;position:relative;z-index:1}
+.in .scan{margin-top:12px;padding:0 14px;font-weight:800;font-size:11.5px;text-align:center;line-height:1.25;position:relative;z-index:1}
+.in .scan .zh{font-size:12px;opacity:.95}
+.in .url{margin-top:6px;font-size:8.5px;font-weight:700;opacity:.9;position:relative;z-index:1}
+.in .b1{width:150px;height:150px;background:var(--blush);left:-50px;bottom:-70px;opacity:.7}
+.in .b2{width:80px;height:80px;background:var(--lilac);left:250px;top:-30px;opacity:.8}
+
+/* ---------- Ảnh dọc gửi Zalo ---------- */
+.zalo{width:540px;height:675px;flex-direction:column;align-items:center;text-align:center;padding:38px 40px 30px}
+.zalo .bg{position:absolute;inset:0 0 auto 0;height:262px;background:var(--grad);border-radius:0 0 50% 50%/0 0 60px 60px}
+.zalo > *:not(.bg):not(.spark){position:relative;z-index:1}
+.zalo .ava{width:112px;height:112px;padding:4px;background:#fff;box-shadow:0 12px 28px -12px rgba(120,10,60,.6)}
+.zalo .ava img{border:none}
+.zalo .hi{margin-top:12px;color:#fff;font-weight:800;font-size:14px}
+.zalo .hi .zh{font-size:16px}
+.zalo .name{color:#fff;font-size:34px;margin-top:2px}
+.zalo .role{color:#fff;opacity:.95;font-weight:700;font-size:13px;margin-top:4px}
+.zalo .tag{margin-top:58px;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:24px;line-height:1.15}
+.zalo .tag b{color:var(--pink)}
+.zalo .tag .zh{display:block;font-size:18px;color:var(--lilac-ink);margin-top:4px}
+.zalo .chips{justify-content:center;margin-top:12px}
+.zalo .chip{font-size:11.5px;padding:4px 11px}
+.zalo .qrwrap{margin-top:24px;display:flex;align-items:center;gap:18px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:14px 20px 14px 14px;box-shadow:0 16px 36px -20px rgba(232,51,127,.5)}
+.zalo .qrbox{width:150px;height:150px;padding:10px;box-shadow:none;border:2px solid var(--blush)}
+.zalo .scan{text-align:left;font-weight:800;font-size:16px;line-height:1.3}
+.zalo .scan .zh{display:block;color:var(--lilac-ink);font-size:15px;margin-top:2px}
+.zalo .scan small{display:block;margin-top:8px;font-size:10.5px;color:var(--soft);font-weight:700}
+.zalo .contact{margin-top:auto;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px}
+.zalo .zalo-dot{background:#0068FF;color:#fff;font-size:11px;font-weight:800;border-radius:7px;padding:2px 7px}
+</style>
+</head>
+<body>
+
+<!-- Thẻ in -->
+<div class="card in">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="left">
+    <div class="top">
+      <div class="ava"><img src="../img/anh-minh.jpg" alt=""></div>
+      <div>
+        <span class="hi"><span class="zh">大家好!</span> Mình là</span>
+        <div class="name">Tuyết Minh</div>
+        <div class="role">Lò Thị Tuyết Minh · SV Văn học<br>Đại học Vân Nam (Trung Quốc)</div>
+      </div>
+    </div>
+    <div class="tag">Học tiếng Trung <b>vui &amp; dễ hiểu</b><span class="zh">跟明老师学中文</span></div>
+    <div class="chips">
+      <span class="chip p">HSK6 · 235</span><span class="chip l">HSKK 70</span><span class="chip p">GPA 3.69</span><span class="chip l">Giải Ba 讲好中国故事</span>
+    </div>
+    <div class="contact"><span class="zalo-dot">Zalo</span>0962 126 811</div>
+  </div>
+  <div class="right">
+    <span class="spark" style="top:16px;right:20px">✦</span>
+    <span class="spark" style="bottom:22px;left:30px;font-size:10px">✦</span>
+    <div class="qrbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h33v33H0z"/><path stroke="#1D1524" d="M0 0.5h7m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h2m3 0h7M0 1.5h1m5 0h1m1 0h1m3 0h1m4 0h1m1 0h1m2 0h1m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h4m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m4 0h2m2 0h1m5 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h4m1 0h3m1 0h2m1 0h3m3 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m6 0h2m3 0h1m1 0h1m2 0h2m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 7.5h1m1 0h1m1 0h2m4 0h2m1 0h1M0 8.5h1m2 0h8m1 0h1m1 0h4m1 0h1m4 0h2m2 0h1m1 0h3M0 9.5h3m1 0h2m1 0h1m1 0h2m3 0h2m3 0h1m1 0h3m4 0h3M1 10.5h2m3 0h2m2 0h1m3 0h2m1 0h2m1 0h5m1 0h1m1 0h5M3 11.5h1m4 0h4m2 0h2m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1M2 12.5h2m2 0h1m1 0h7m1 0h3m1 0h1m2 0h1m2 0h2m4 0h1M4 13.5h1m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h3m3 0h1m1 0h1M0 14.5h1m1 0h1m1 0h4m1 0h1m6 0h1m9 0h2m2 0h1M1 15.5h4m3 0h1m2 0h1m2 0h2m3 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1M1 16.5h2m2 0h2m2 0h3m1 0h2m4 0h2m1 0h1m2 0h5M0 17.5h2m1 0h3m1 0h1m1 0h4m1 0h2m2 0h3m1 0h1m3 0h1m1 0h1m1 0h3M1 18.5h2m3 0h3m1 0h1m2 0h1m1 0h1m3 0h1m1 0h3m1 0h3m1 0h2m1 0h1M0 19.5h2m2 0h1m2 0h1m2 0h1m2 0h2m2 0h3m2 0h5m1 0h3m1 0h1M2 20.5h1m1 0h4m1 0h1m1 0h2m6 0h2m6 0h1m1 0h1M0 21.5h2m1 0h1m5 0h1m1 0h2m1 0h1m1 0h3m1 0h1m2 0h3m2 0h1M0 22.5h1m1 0h2m1 0h4m5 0h3m5 0h2m6 0h3M0 23.5h1m1 0h3m5 0h2m1 0h2m1 0h3m11 0h1M0 24.5h3m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m2 0h1m4 0h6m1 0h2M8 25.5h1m2 0h1m1 0h4m1 0h1m3 0h1m1 0h1m3 0h1m1 0h2M0 26.5h7m1 0h1m1 0h6m2 0h2m2 0h3m1 0h1m1 0h1m1 0h1M0 27.5h1m5 0h1m1 0h1m3 0h3m4 0h2m1 0h3m3 0h3M0 28.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h2m1 0h6m2 0h1M0 29.5h1m1 0h3m1 0h1m1 0h1m3 0h3m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h3M0 30.5h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h2m3 0h1m1 0h3m1 0h2M0 31.5h1m5 0h1m3 0h1m4 0h2m8 0h8M0 32.5h7m1 0h1m2 0h2m3 0h2m2 0h1m3 0h2m1 0h3"/></svg></div>
+    <div class="scan">Quét mã để xem lớp<br>và đăng ký học<br><span class="zh">扫码了解课程</span></div>
+    <div class="url">hoctiengtrungcungminh.netlify.app</div>
+  </div>
+</div>
+
+<!-- Ảnh gửi Zalo -->
+<div class="card zalo">
+  <div class="bg"></div>
+  <span class="spark" style="top:34px;left:60px;font-size:18px">✦</span>
+  <span class="spark" style="top:90px;right:64px">✦</span>
+  <span class="spark" style="top:210px;left:96px;font-size:11px">✦</span>
+  <div class="ava"><img src="../img/anh-minh.jpg" alt=""></div>
+  <div class="hi"><span class="zh">大家好!</span> Mình là</div>
+  <div class="name">Lò Thị Tuyết Minh</div>
+  <div class="role">Sinh viên Văn học · Đại học Vân Nam (Trung Quốc)</div>
+  <div class="tag">Học tiếng Trung <b>vui &amp; dễ hiểu</b><span class="zh">跟明老师学中文</span></div>
+  <div class="chips">
+    <span class="chip p">HSK6 · 235</span><span class="chip l">HSKK 70</span><span class="chip p">GPA 3.69</span><span class="chip l">Giải Ba 讲好中国故事</span>
+  </div>
+  <div class="qrwrap">
+    <div class="qrbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h33v33H0z"/><path stroke="#1D1524" d="M0 0.5h7m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h2m3 0h7M0 1.5h1m5 0h1m1 0h1m3 0h1m4 0h1m1 0h1m2 0h1m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h4m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m4 0h2m2 0h1m5 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h4m1 0h3m1 0h2m1 0h3m3 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m6 0h2m3 0h1m1 0h1m2 0h2m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 7.5h1m1 0h1m1 0h2m4 0h2m1 0h1M0 8.5h1m2 0h8m1 0h1m1 0h4m1 0h1m4 0h2m2 0h1m1 0h3M0 9.5h3m1 0h2m1 0h1m1 0h2m3 0h2m3 0h1m1 0h3m4 0h3M1 10.5h2m3 0h2m2 0h1m3 0h2m1 0h2m1 0h5m1 0h1m1 0h5M3 11.5h1m4 0h4m2 0h2m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1M2 12.5h2m2 0h1m1 0h7m1 0h3m1 0h1m2 0h1m2 0h2m4 0h1M4 13.5h1m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h3m3 0h1m1 0h1M0 14.5h1m1 0h1m1 0h4m1 0h1m6 0h1m9 0h2m2 0h1M1 15.5h4m3 0h1m2 0h1m2 0h2m3 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1M1 16.5h2m2 0h2m2 0h3m1 0h2m4 0h2m1 0h1m2 0h5M0 17.5h2m1 0h3m1 0h1m1 0h4m1 0h2m2 0h3m1 0h1m3 0h1m1 0h1m1 0h3M1 18.5h2m3 0h3m1 0h1m2 0h1m1 0h1m3 0h1m1 0h3m1 0h3m1 0h2m1 0h1M0 19.5h2m2 0h1m2 0h1m2 0h1m2 0h2m2 0h3m2 0h5m1 0h3m1 0h1M2 20.5h1m1 0h4m1 0h1m1 0h2m6 0h2m6 0h1m1 0h1M0 21.5h2m1 0h1m5 0h1m1 0h2m1 0h1m1 0h3m1 0h1m2 0h3m2 0h1M0 22.5h1m1 0h2m1 0h4m5 0h3m5 0h2m6 0h3M0 23.5h1m1 0h3m5 0h2m1 0h2m1 0h3m11 0h1M0 24.5h3m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m2 0h1m4 0h6m1 0h2M8 25.5h1m2 0h1m1 0h4m1 0h1m3 0h1m1 0h1m3 0h1m1 0h2M0 26.5h7m1 0h1m1 0h6m2 0h2m2 0h3m1 0h1m1 0h1m1 0h1M0 27.5h1m5 0h1m1 0h1m3 0h3m4 0h2m1 0h3m3 0h3M0 28.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h2m1 0h6m2 0h1M0 29.5h1m1 0h3m1 0h1m1 0h1m3 0h3m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h3M0 30.5h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h2m3 0h1m1 0h3m1 0h2M0 31.5h1m5 0h1m3 0h1m4 0h2m8 0h8M0 32.5h7m1 0h1m2 0h2m3 0h2m2 0h1m3 0h2m1 0h3"/></svg></div>
+    <div class="scan">Quét mã để xem lớp<br>và đăng ký học<span class="zh">扫码了解课程</span><small>hoctiengtrungcungminh.netlify.app</small></div>
+  </div>
+  <div class="contact"><span class="zalo-dot">Zalo</span>0962 126 811</div>
+</div>
+
+<script>
+document.body.className = 'show-' + (location.hash.slice(1) || 'in');
+</script>
+</body>
+</html>

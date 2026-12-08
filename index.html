@@ -582,7 +582,7 @@ function post(data){
       type: 'visit',
       lang: document.documentElement.lang,
       device,
-      ref: document.referrer ? new URL(document.referrer).hostname : 'Trực tiếp',
+      ref: new URLSearchParams(location.search).get('tu') === 'qr' ? 'Mã QR' : (document.referrer ? new URL(document.referrer).hostname : 'Trực tiếp'),
       page: location.pathname
     });
     if (!(navigator.sendBeacon && navigator.sendBeacon(SHEET_URL, data))) fetch(SHEET_URL, { method: 'POST', body: data, mode: 'no-cors', keepalive: true });
